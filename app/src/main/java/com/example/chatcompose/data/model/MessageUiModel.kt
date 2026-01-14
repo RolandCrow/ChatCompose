@@ -1,0 +1,28 @@
+package com.example.chatcompose.data.model
+
+data class MessageUiModel(
+    val message: Message,
+    val user: User,
+    val id: String = message.id
+) {
+    companion object {
+        operator fun invoke(message: Message, users: List<User>): MessageUiModel {
+            var messageSender: User? = null
+            for(user in users) {
+                if(user.id == message.userId) {
+                    messageSender = user
+                }
+            }
+            messageSender?.let{
+                return@let MessageUiModel(user = messageSender, message = message)
+            }
+            val noUserFound = User()
+            return MessageUiModel(user = noUserFound, message = message)
+        }
+    }
+    constructor(message: Message, user: User): this(
+        id = message.id,
+        message = message,
+        user = user
+    )
+}
